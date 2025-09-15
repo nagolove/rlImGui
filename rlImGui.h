@@ -110,14 +110,14 @@ RLIMGUIAPI void rlImGuiShutdown(void);
 /// must be followed by rlImGuiEndInitImGui
 /// Called by ImGui_ImplRaylib_Init, and does the first part of setup, before fonts are rendered
 /// </summary>
-RLIMGUIAPI void rlImGuiBeginInitImGui(void);
+//RLIMGUIAPI void rlImGuiBeginInitImGui(void);
 
 /// <summary>
 /// End Custom initialization. Not needed if you call rlImGuiSetup. Only needed if you want to add custom setup code.
 /// must be proceeded by rlImGuiBeginInitImGui
 /// Called by ImGui_ImplRaylib_Init and does the second part of setup, and renders fonts.
 /// </summary>
-RLIMGUIAPI void rlImGuiEndInitImGui(void);
+//RLIMGUIAPI void rlImGuiEndInitImGui(void);
 
 // Advanced Update API
 
