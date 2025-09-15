@@ -29,6 +29,8 @@
 **********************************************************************************************/
 #include "rlImGui.h"
 
+
+// {CAUSTIC_PASTE_BEGIN}
 #include "imgui_impl_raylib.h"
 
 #include "raylib.h"
@@ -447,7 +449,7 @@ static void SetupGlobals(void)
     LastSuperPressed = false;
 }
 
-void rlImGuiBeginInitImGui(void)
+void rlImGuiBeginInitImGui(struct igSetupOptions *opts)
 {
     SetupGlobals();
     if (GlobalContext == nullptr)
@@ -469,19 +471,33 @@ void rlImGuiBeginInitImGui(void)
 #endif
 
     defaultConfig.PixelSnapH = true;
-    io.Fonts->AddFontDefault(&defaultConfig);
+    if (!opts)
+        io.Fonts->AddFontDefault(&defaultConfig);
+    else {
+        if (std::string(opts->font_path).size() > 0)
+            io.Fonts->AddFontFromFileTTF(
+                    opts->font_path, opts->font_size_pixels,
+                    NULL, opts->ranges
+            );
+    }
 }
 
-void rlImGuiSetup(bool dark)
+bool is_inited = false;
+void rlImGuiSetup(struct igSetupOptions *opts)
 {
+    if (is_inited) {
+        printf("rlImGuiSetup(): already inited\n");
+        return;
+    }
     rlImGuiBeginInitImGui();
 
-    if (dark)
+    if (opts && opts->dark)
         ImGui::StyleColorsDark();
     else
         ImGui::StyleColorsLight();
 
     rlImGuiEndInitImGui();
+    is_inited = true;
 }
 
 void rlImGuiBegin(void)
@@ -927,3 +943,4 @@ bool ImGui_ImplRaylib_ProcessEvents(void)
 
     return true;
 }
+// {CAUSTIC_PASTE_END}
