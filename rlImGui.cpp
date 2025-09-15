@@ -490,7 +490,7 @@ void rlImGuiSetup(struct igSetupOptions *opts)
         printf("rlImGuiSetup(): already inited\n");
         return;
     }
-    rlImGuiBeginInitImGui();
+    rlImGuiBeginInitImGui(opts);
 
     if (opts && opts->dark)
         ImGui::StyleColorsDark();
