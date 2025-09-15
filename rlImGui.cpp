@@ -42,6 +42,7 @@
 #include <map>
 #include <limits>
 #include <cstdint>
+#include <string>
 
 #ifndef NO_FONT_AWESOME
 #include "extras/FA6FreeSolidFontData.h"
